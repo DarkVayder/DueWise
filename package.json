@@ -1,0 +1,35 @@
+{
+  "name": "duewise",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Duewise — decision intelligence platform. Know before you commit.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "npm run build -w @duewise/shared && npm run build -w @duewise/api && npm run build -w @duewise/web",
+    "build:shared": "npm run build -w @duewise/shared",
+    "dev:api": "npm run dev -w @duewise/api",
+    "dev:web": "npm run dev -w @duewise/web",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run build:shared && npm run test --workspaces --if-present",
+    "test:e2e": "npm run build:shared && npm run test:e2e -w @duewise/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.35.0",
+    "@next/eslint-plugin-next": "^15.5.4",
+    "eslint": "^9.35.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.4.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.44.0"
+  }
+}

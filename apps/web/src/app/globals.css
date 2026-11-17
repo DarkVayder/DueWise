@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+/* Duewise design tokens: deep navy text, restrained teal accent, neutral surfaces. */
+:root {
+  --background: #f7f8fa;
+  --surface: #ffffff;
+  --foreground: #0f1b2d;
+  --muted: #5b6678;
+  --border: #dfe3ea;
+  --accent: #0e7c7b;
+  --accent-foreground: #ffffff;
+  --accent-soft: #e3f2f1;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --ring: #0e7c7b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1220;
+    --surface: #111a2b;
+    --foreground: #e6ebf3;
+    --muted: #93a0b4;
+    --border: #23314a;
+    --accent: #2bb3a8;
+    --accent-foreground: #04121a;
+    --accent-soft: #10302f;
+    --danger: #f97066;
+    --danger-soft: #3a1513;
+    --ring: #2bb3a8;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ring: var(--ring);
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
