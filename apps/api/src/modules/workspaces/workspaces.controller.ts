@@ -1,4 +1,15 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Post,
+} from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -11,7 +22,9 @@ import { WorkspaceMemberView, WorkspaceSummary } from '@duewise/shared';
 import { AuthIdentity } from '../auth/auth.types';
 import { CurrentUser } from '../auth/decorators';
 import {
+  AddMemberDto,
   CreateWorkspaceDto,
+  UpdateMemberDto,
   UpdateWorkspaceDto,
   WorkspaceMemberDto,
   WorkspaceSummaryDto,
@@ -68,5 +81,44 @@ export class WorkspacesController {
     @Param('id', uuid) id: string,
   ): Promise<WorkspaceMemberView[]> {
     return this.workspaces.listMembers(id, user.userId);
+  }
+
+  @Post(':id/members')
+  @ApiCreatedResponse({
+    type: WorkspaceMemberDto,
+    description: 'ADMIN or OWNER. The person must already have an account.',
+  })
+  @ApiForbiddenResponse({ description: 'Requires OWNER or ADMIN role.' })
+  addMember(
+    @CurrentUser() user: AuthIdentity,
+    @Param('id', uuid) id: string,
+    @Body() dto: AddMemberDto,
+  ): Promise<WorkspaceMemberView> {
+    return this.workspaces.addMember(id, user.userId, dto.email, dto.role);
+  }
+
+  @Patch(':id/members/:memberId')
+  @ApiOkResponse({
+    type: WorkspaceMemberDto,
+    description: 'ADMIN or OWNER. The owner role cannot change.',
+  })
+  updateMember(
+    @CurrentUser() user: AuthIdentity,
+    @Param('id', uuid) id: string,
+    @Param('memberId', uuid) memberId: string,
+    @Body() dto: UpdateMemberDto,
+  ): Promise<WorkspaceMemberView> {
+    return this.workspaces.updateMemberRole(id, user.userId, memberId, dto.role);
+  }
+
+  @Delete(':id/members/:memberId')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOkResponse({ description: 'Admins remove members; anyone except the owner can leave.' })
+  async removeMember(
+    @CurrentUser() user: AuthIdentity,
+    @Param('id', uuid) id: string,
+    @Param('memberId', uuid) memberId: string,
+  ): Promise<void> {
+    await this.workspaces.removeMember(id, user.userId, memberId);
   }
 }

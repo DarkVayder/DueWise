@@ -1,9 +1,9 @@
-import { Controller, Get } from '@nestjs/common';
+import { Body, Controller, Get, Patch } from '@nestjs/common';
 import { ApiBearerAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { UserProfile } from '@duewise/shared';
 import { CurrentUser } from '../auth/decorators';
 import { AuthIdentity } from '../auth/auth.types';
-import { UserProfileDto } from './users.dto';
+import { UpdateProfileDto, UserProfileDto } from './users.dto';
 import { UsersService } from './users.service';
 
 @ApiTags('users')
@@ -16,5 +16,11 @@ export class UsersController {
   @ApiOkResponse({ type: UserProfileDto, description: 'The authenticated user profile.' })
   me(@CurrentUser() user: AuthIdentity): Promise<UserProfile> {
     return this.users.getProfile(user.userId);
+  }
+
+  @Patch('me')
+  @ApiOkResponse({ type: UserProfileDto, description: 'Updated profile and research preferences.' })
+  update(@CurrentUser() user: AuthIdentity, @Body() dto: UpdateProfileDto): Promise<UserProfile> {
+    return this.users.updateProfile(user.userId, dto);
   }
 }

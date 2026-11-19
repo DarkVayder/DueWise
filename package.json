@@ -20,7 +20,8 @@
     "format:check": "prettier --check .",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run build:shared && npm run test --workspaces --if-present",
-    "test:e2e": "npm run build:shared && npm run test:e2e -w @duewise/api"
+    "test:e2e": "npm run build:shared && npm run test:e2e -w @duewise/api",
+    "test:browser": "npm run build -w @duewise/shared && npm run build -w @duewise/api && npm run test:browser -w @duewise/web"
   },
   "devDependencies": {
     "@eslint/js": "^9.35.0",

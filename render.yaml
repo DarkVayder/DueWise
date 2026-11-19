@@ -1,0 +1,41 @@
+# Render Blueprint for the Duewise API (free plan). The web app is deployed separately on Vercel.
+# Secrets are marked `sync: false` and must be entered in the Render dashboard.
+services:
+  - type: web
+    name: duewise-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: >-
+      npm ci &&
+      npm run build -w @duewise/shared &&
+      npm run build -w @duewise/api &&
+      npm run prisma:deploy -w @duewise/api
+    startCommand: npm run start -w @duewise/api
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGINS
+        sync: false # e.g. https://duewise.vercel.app
+      - key: DATABASE_URL
+        sync: false # Supabase transaction pooler URI (port 6543, pgbouncer=true)
+      - key: DIRECT_URL
+        sync: false # Supabase session/direct URI (port 5432) for migrations
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false # only for legacy HS256 projects; leave unset to use JWKS
+      - key: OXYLABS_WEB_API_KEY
+        sync: false
+      - key: OXYLABS_LIVE_ENABLED
+        value: 'false' # flip to true deliberately, after setting caps
+      - key: OXYLABS_MAX_REQUESTS_TOTAL
+        value: '300'
+      - key: OXYLABS_MAX_REQUESTS_PER_DAY
+        value: '60'
+      - key: LIVE_RUNS_PER_USER_PER_DAY
+        value: '5'

@@ -1,0 +1,66 @@
+{
+  "id": "northwind-analytics",
+  "title": "Northwind Analytics Ltd (fictional company)",
+  "category": "company",
+  "provenance": "synthetic",
+  "notice": "Fictional sample data for demonstrating Duewise. Northwind Analytics Ltd and every website in this dataset are invented; all domains use the reserved .example TLD.",
+  "capturedAt": null,
+  "sampleQuery": "Northwind Analytics company reviews",
+  "keywords": ["northwind analytics", "northwind"],
+  "searches": [
+    {
+      "query": "Northwind Analytics company",
+      "location": "NG",
+      "results": [
+        {
+          "title": "About Northwind Analytics | Data for growing businesses",
+          "url": "https://northwind-analytics.example/about",
+          "snippet": "Founded in 2015 in Lagos, Northwind Analytics helps retailers and lenders turn transaction data into decisions…",
+          "position": 1
+        },
+        {
+          "title": "NORTHWIND ANALYTICS LIMITED - Company record",
+          "url": "https://registry.ng-business.example/companies/RC-1849203",
+          "snippet": "Registration number RC-1849203. Status: Active. Date of incorporation: 14 March 2017…",
+          "position": 2
+        },
+        {
+          "title": "Northwind Analytics Employee Reviews | WorkVoices",
+          "url": "https://workvoices.example/companies/northwind-analytics/reviews",
+          "snippet": "3.4 out of 5 based on 41 reviews. Pros: interesting projects. Cons: salary delays in 2023…",
+          "position": 3
+        },
+        {
+          "title": "Lagos data startup Northwind Analytics raises $1.2M seed round",
+          "url": "https://techdesk-africa.example/news/northwind-analytics-seed-round?utm_source=search",
+          "snippet": "Northwind Analytics, founded in 2016, has raised a $1.2 million seed round led by…",
+          "position": 4
+        },
+        {
+          "title": "Careers at Northwind Analytics",
+          "url": "https://www.northwind-analytics.example/careers/",
+          "snippet": "Join our team of analysts and engineers in Lagos and Nairobi…",
+          "position": 5
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://northwind-analytics.example/about",
+      "markdown": "# About Northwind Analytics\n\nNorthwind Analytics was **founded in 2015 in Lagos, Nigeria** by Adaeze Okafor and Tunde Bello.\n\nWe help retailers, microfinance banks and logistics companies turn transaction data into practical decisions.\n\n## At a glance\n\n- Headquarters: 12 Admiralty Way, Lekki Phase 1, Lagos\n- Offices: Lagos, Nairobi\n- Team: 85 people\n- Customers: more than 120 businesses across West and East Africa\n\n## Contact\n\nEmail: hello@northwind-analytics.example\n\n_Northwind Analytics Ltd is registered in Nigeria under RC-1849203._"
+    },
+    {
+      "url": "https://registry.ng-business.example/companies/RC-1849203",
+      "markdown": "# NORTHWIND ANALYTICS LIMITED\n\n| Field | Value |\n| --- | --- |\n| Registration number | RC-1849203 |\n| Company type | Private company limited by shares |\n| Status | Active |\n| Date of incorporation | 14 March 2017 |\n| Registered address | 12 Admiralty Way, Lekki Phase 1, Lagos |\n| Last annual return filed | 2024 |\n\n## Directors\n\n- Adaeze Okafor (appointed 14 March 2017)\n- Tunde Bello (appointed 14 March 2017)\n\n_Information supplied by the registry. Extracts are provided for reference and do not constitute a certificate._"
+    },
+    {
+      "url": "https://workvoices.example/companies/northwind-analytics/reviews",
+      "markdown": "# Northwind Analytics reviews\n\n**Overall rating: 3.4 / 5** (41 reviews)\n\n- Would recommend to a friend: 58%\n- Approve of leadership: 61%\n\n## Recent reviews\n\n### \"Good learning, pay was late for months\" - Data Analyst, Lagos (2023)\nInteresting client projects and supportive team leads. Salaries were paid late several times in 2023.\n\n### \"Improved a lot after funding\" - Software Engineer, Nairobi (2024)\nSince the new funding, payroll has been on time and the tooling is much better.\n\n### \"Small company, big responsibility\" - Account Manager, Lagos (2022)\nYou get real ownership quickly. Processes are still informal."
+    },
+    {
+      "url": "https://techdesk-africa.example/news/northwind-analytics-seed-round",
+      "markdown": "# Lagos data startup Northwind Analytics raises $1.2M seed round\n\n_Published 9 May 2022_\n\nNorthwind Analytics, **founded in 2016** by Adaeze Okafor and Tunde Bello, has raised a $1.2 million seed round led by Savanna Ventures.\n\nThe company says it serves more than 60 businesses and will use the funding to open an office in Nairobi.\n\n\"Retailers sit on valuable data but rarely use it,\" said Okafor."
+    }
+  ]
+}

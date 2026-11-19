@@ -65,3 +65,12 @@ export function slugifyWorkspaceName(name: string): string {
     .replace(/-+$/g, '');
   return slug || 'workspace';
 }
+
+/** Roles an admin can grant. OWNER is never assignable through the API. */
+export const ASSIGNABLE_ROLES = ['ADMIN', 'MEMBER', 'VIEWER'] as const;
+export type AssignableRole = (typeof ASSIGNABLE_ROLES)[number];
+
+export interface AddMemberInput {
+  email: string;
+  role: AssignableRole;
+}

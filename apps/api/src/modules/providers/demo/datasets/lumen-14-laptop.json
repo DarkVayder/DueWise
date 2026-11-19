@@ -1,0 +1,50 @@
+{
+  "id": "lumen-14-laptop",
+  "title": "Lumen 14 laptop (fictional product)",
+  "category": "product",
+  "provenance": "synthetic",
+  "notice": "Fictional sample data for demonstrating Duewise. Lumen Computing, the Lumen 14 and every website in this dataset are invented; all domains use the reserved .example TLD.",
+  "capturedAt": null,
+  "sampleQuery": "Lumen 14 laptop review battery life",
+  "keywords": ["lumen 14", "lumen computing"],
+  "searches": [
+    {
+      "query": "Lumen 14 laptop",
+      "location": null,
+      "results": [
+        {
+          "title": "Lumen 14 - Lumen Computing",
+          "url": "https://lumen-computing.example/laptops/lumen-14",
+          "snippet": "14-inch, 16 GB RAM, 512 GB SSD, up to 14 hours of battery life. From $899…",
+          "position": 1
+        },
+        {
+          "title": "Lumen 14 (16GB / 512GB) - ShopGrid",
+          "url": "https://shopgrid.example/p/lumen-14-16gb-512gb",
+          "snippet": "$949.00 - In stock - 4.2 stars from 318 ratings…",
+          "position": 2
+        },
+        {
+          "title": "Lumen 14 review: a great keyboard, average battery | BenchNotes",
+          "url": "https://benchnotes.example/reviews/lumen-14",
+          "snippet": "In our standard web-browsing test the Lumen 14 lasted 9 hours 10 minutes…",
+          "position": 3
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://lumen-computing.example/laptops/lumen-14",
+      "markdown": "# Lumen 14\n\nThin, light and built for long days.\n\n## Specifications\n\n| | |\n| --- | --- |\n| Display | 14-inch, 2560 x 1600, 400 nits |\n| Memory | 16 GB |\n| Storage | 512 GB SSD |\n| Weight | 1.3 kg |\n| Battery | **Up to 14 hours** (manufacturer video playback test) |\n| Ports | 2 x USB-C, 1 x USB-A, HDMI, headphone jack |\n\n**Price: from USD 899.**"
+    },
+    {
+      "url": "https://shopgrid.example/p/lumen-14-16gb-512gb",
+      "markdown": "# Lumen 14 Laptop - 16GB RAM, 512GB SSD\n\n**USD 949.00** - In stock - Ships in 2 days\n\nRating: 4.2 / 5 (318 ratings)\n\n## Top customer comments\n\n- \"Great screen and keyboard. Battery gets me through a workday with brightness at half.\"\n- \"Fan gets loud when compiling code.\"\n- \"Arrived with a 1-year warranty card.\""
+    },
+    {
+      "url": "https://benchnotes.example/reviews/lumen-14",
+      "markdown": "# Lumen 14 review: a great keyboard, average battery\n\n_Reviewed 2 September 2025_\n\n**Verdict: 7/10**\n\nThe Lumen 14 has one of the best keyboards in its class and a sharp display.\n\n## Battery\n\nIn our standard web-browsing test the Lumen 14 lasted **9 hours 10 minutes**, well short of the 14 hours Lumen advertises.\n\n## Weight\n\nOur review unit weighed **1.35 kg**.\n\n## Performance\n\nFine for office work and light development; the fan becomes audible under sustained load."
+    }
+  ]
+}

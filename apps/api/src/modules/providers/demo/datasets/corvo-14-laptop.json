@@ -1,0 +1,50 @@
+{
+  "id": "corvo-14-laptop",
+  "title": "Corvo 14 laptop (fictional product)",
+  "category": "product",
+  "provenance": "synthetic",
+  "notice": "Fictional sample data for demonstrating Duewise. Corvo Devices, the Corvo 14 and every website in this dataset are invented; all domains use the reserved .example TLD.",
+  "capturedAt": null,
+  "sampleQuery": "Corvo 14 laptop review battery life",
+  "keywords": ["corvo 14", "corvo devices"],
+  "searches": [
+    {
+      "query": "Corvo 14 laptop",
+      "location": null,
+      "results": [
+        {
+          "title": "Corvo 14 - Corvo Devices",
+          "url": "https://corvo-devices.example/corvo-14",
+          "snippet": "14-inch, 16 GB RAM, 512 GB SSD, up to 12 hours of battery life. From $849…",
+          "position": 1
+        },
+        {
+          "title": "Corvo 14 (16GB / 512GB) - ShopGrid",
+          "url": "https://shopgrid.example/p/corvo-14-16gb-512gb",
+          "snippet": "$879.00 - In stock - 4.4 stars from 122 ratings…",
+          "position": 2
+        },
+        {
+          "title": "Corvo 14 review: heavier, but it lasts | BenchNotes",
+          "url": "https://benchnotes.example/reviews/corvo-14",
+          "snippet": "The Corvo 14 lasted 10 hours 30 minutes in our battery test…",
+          "position": 3
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://corvo-devices.example/corvo-14",
+      "markdown": "# Corvo 14\n\nDependable performance for work and study.\n\n## Specifications\n\n| | |\n| --- | --- |\n| Display | 14-inch, 1920 x 1200, 350 nits |\n| Memory | 16 GB |\n| Storage | 512 GB SSD |\n| Weight | 1.45 kg |\n| Battery | **Up to 12 hours** (manufacturer video playback test) |\n\n**Price: from USD 849.**"
+    },
+    {
+      "url": "https://shopgrid.example/p/corvo-14-16gb-512gb",
+      "markdown": "# Corvo 14 Laptop - 16GB RAM, 512GB SSD\n\n**USD 879.00** - In stock - Ships in 3 days\n\nRating: 4.4 / 5 (122 ratings)\n\n## Top customer comments\n\n- \"Battery easily lasts a full day.\"\n- \"A bit heavy to carry around all day.\""
+    },
+    {
+      "url": "https://benchnotes.example/reviews/corvo-14",
+      "markdown": "# Corvo 14 review: heavier, but it lasts\n\n_Reviewed 9 September 2025_\n\n**Verdict: 8/10**\n\n## Battery\n\nIn our standard web-browsing test the Corvo 14 lasted **10 hours 30 minutes**, close to the 12 hours Corvo advertises.\n\n## Weight\n\nOur review unit weighed **1.46 kg**, noticeably more than most 14-inch rivals."
+    }
+  ]
+}

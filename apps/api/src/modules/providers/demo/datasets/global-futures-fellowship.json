@@ -1,0 +1,54 @@
+{
+  "id": "global-futures-fellowship",
+  "title": "Global Futures Fellowship (fictional scholarship)",
+  "category": "opportunity",
+  "provenance": "synthetic",
+  "notice": "Fictional sample data for demonstrating Duewise. The Global Futures Foundation, its fellowship and every website in this dataset are invented; all domains use the reserved .example TLD.",
+  "capturedAt": null,
+  "sampleQuery": "Global Futures Fellowship scholarship application fee",
+  "keywords": [
+    "global futures fellowship",
+    "global futures foundation",
+    "global futures scholarship"
+  ],
+  "searches": [
+    {
+      "query": "Global Futures Fellowship scholarship",
+      "location": null,
+      "results": [
+        {
+          "title": "Global Futures Fellowship - Global Futures Foundation",
+          "url": "https://globalfutures-foundation.example/fellowship",
+          "snippet": "A fully funded one-year fellowship for early-career researchers. Applications close 31 January. There is no application fee…",
+          "position": 1
+        },
+        {
+          "title": "Apply Now: Global Futures Fellowship 2026 - Secure Your Slot",
+          "url": "https://global-futures-fellowship-apply.example/",
+          "snippet": "Limited slots! Pay the $85 processing fee to guarantee review of your application…",
+          "position": 2
+        },
+        {
+          "title": "Is the Global Futures Fellowship fee legit? - ScholarshipWatch forum",
+          "url": "https://scholarshipwatch.example/forum/global-futures-fellowship-fee",
+          "snippet": "I was asked to pay $85 before my application could be reviewed. The official site says there is no fee…",
+          "position": 3
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://globalfutures-foundation.example/fellowship",
+      "markdown": "# Global Futures Fellowship\n\nThe Global Futures Fellowship is a **fully funded** one-year research fellowship for early-career researchers from low- and middle-income countries.\n\n## What is covered\n\n- Monthly stipend\n- Return travel\n- Research budget of up to USD 5,000\n\n## How to apply\n\nApply only through this website. **Applications close on 31 January.**\n\n> **There is no application fee.** The Global Futures Foundation never asks applicants for payment at any stage. If anyone requests money in our name, please report it to integrity@globalfutures-foundation.example.\n\nShortlisted candidates are contacted from an @globalfutures-foundation.example email address only."
+    },
+    {
+      "url": "https://global-futures-fellowship-apply.example/",
+      "markdown": "# Global Futures Fellowship 2026 - Apply Now\n\nOnly **200 slots** remain for this year's fellowship!\n\nTo guarantee that your application is reviewed, pay the **USD 85 processing fee** by bank transfer or gift card within 48 hours.\n\nAfter payment, send your receipt to globalfutures.fellowship.desk@mail.example on WhatsApp.\n\n_This site is an authorised application partner._"
+    },
+    {
+      "url": "https://scholarshipwatch.example/forum/global-futures-fellowship-fee",
+      "markdown": "# Is the Global Futures Fellowship fee legit?\n\n**Posted by kemi_researcher**\n\nI found an application page that asks for an $85 processing fee within 48 hours. The official foundation page says there is no fee. Has anyone paid?\n\n**Reply from moderator**\n\nThe foundation's official page states that it never charges applicants. The payment page uses a different domain and asks for gift cards, which is a common warning sign. Do not pay; apply only on the official site.\n\n**Reply from tobi_a**\n\nSame thing happened to me. I reported it to the foundation and they confirmed it is not theirs."
+    }
+  ]
+}

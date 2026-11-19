@@ -1,7 +1,10 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
-import { IsString, MaxLength, MinLength } from 'class-validator';
+import { IsEmail, IsIn, IsString, MaxLength, MinLength } from 'class-validator';
 import {
+  AddMemberInput,
+  ASSIGNABLE_ROLES,
+  AssignableRole,
   CreateWorkspaceInput,
   UpdateWorkspaceInput,
   WORKSPACE_NAME_MAX,
@@ -57,4 +60,22 @@ export class WorkspaceMemberDto implements WorkspaceMemberView {
   @ApiProperty({ type: String, nullable: true }) avatarUrl: string | null;
   @ApiProperty({ enum: WORKSPACE_ROLES }) role: WorkspaceRole;
   @ApiProperty({ format: 'date-time' }) joinedAt: string;
+}
+
+export class AddMemberDto implements AddMemberInput {
+  @ApiProperty({ example: 'colleague@example.com' })
+  @Transform(trim)
+  @IsEmail()
+  @MaxLength(254)
+  email: string;
+
+  @ApiProperty({ enum: ASSIGNABLE_ROLES })
+  @IsIn(ASSIGNABLE_ROLES)
+  role: AssignableRole;
+}
+
+export class UpdateMemberDto {
+  @ApiProperty({ enum: ASSIGNABLE_ROLES })
+  @IsIn(ASSIGNABLE_ROLES)
+  role: AssignableRole;
 }

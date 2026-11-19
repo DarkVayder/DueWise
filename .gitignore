@@ -14,3 +14,8 @@ next-env.d.ts
 # local databases
 .pglite/
 *.log
+
+# browser tests
+.next-e2e*/
+test-results/
+playwright-report/

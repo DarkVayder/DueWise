@@ -2,16 +2,24 @@
 
 /* Duewise design tokens: deep navy text, restrained teal accent, neutral surfaces. */
 :root {
-  --background: #f7f8fa;
+  --background: #f6f7f9;
   --surface: #ffffff;
+  --surface-muted: #f1f3f6;
   --foreground: #0f1b2d;
   --muted: #5b6678;
   --border: #dfe3ea;
   --accent: #0e7c7b;
   --accent-foreground: #ffffff;
   --accent-soft: #e3f2f1;
+  --navy: #12233d;
+  --success: #1f7a4d;
+  --success-soft: #e6f4ec;
+  --warning: #9a5b00;
+  --warning-soft: #fdf1dc;
   --danger: #b42318;
   --danger-soft: #fdecea;
+  --info: #2a5db0;
+  --info-soft: #e8eefb;
   --ring: #0e7c7b;
 }
 
@@ -19,14 +27,22 @@
   :root {
     --background: #0b1220;
     --surface: #111a2b;
+    --surface-muted: #0e1626;
     --foreground: #e6ebf3;
     --muted: #93a0b4;
     --border: #23314a;
     --accent: #2bb3a8;
     --accent-foreground: #04121a;
     --accent-soft: #10302f;
+    --navy: #0a1426;
+    --success: #4cc38a;
+    --success-soft: #102d20;
+    --warning: #f0b45a;
+    --warning-soft: #33250c;
     --danger: #f97066;
     --danger-soft: #3a1513;
+    --info: #7aa7f5;
+    --info-soft: #14233f;
     --ring: #2bb3a8;
   }
 }
@@ -34,14 +50,22 @@
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-soft: var(--accent-soft);
+  --color-navy: var(--navy);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
   --color-ring: var(--ring);
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -52,4 +76,10 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Quoted third-party text is always rendered as plain text, never as HTML or Markdown. */
+.untrusted-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

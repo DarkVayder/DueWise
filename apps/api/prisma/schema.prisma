@@ -1,6 +1,7 @@
 // Duewise database schema.
 // Milestone 1: identity, workspaces, membership and audit trail.
-// Later milestones add research models through additional migrations.
+// Milestone 2: investigations, research jobs, search queries, sources, usage and provider state.
+// Milestone 3: findings with provenance, comparisons and versioned reports.
 
 generator client {
   provider = "prisma-client-js"
@@ -30,12 +31,17 @@ model User {
   email       String   @unique
   displayName String?
   avatarUrl   String?
+  /// Research defaults: { defaultRegion, defaultLanguage, defaultProviderMode }
+  preferences Json?
   createdAt   DateTime @default(now()) @db.Timestamptz(3)
   updatedAt   DateTime @updatedAt @db.Timestamptz(3)
 
   ownedWorkspaces Workspace[]       @relation("WorkspaceOwner")
   memberships     WorkspaceMember[]
   auditLogs       AuditLog[]
+  investigations  Investigation[]
+  researchJobs    ResearchJob[]
+  usageRecords    UsageRecord[]
 }
 
 model Workspace {
@@ -47,9 +53,11 @@ model Workspace {
   createdAt DateTime      @default(now()) @db.Timestamptz(3)
   updatedAt DateTime      @updatedAt @db.Timestamptz(3)
 
-  owner     User              @relation("WorkspaceOwner", fields: [ownerId], references: [id], onDelete: Restrict)
-  members   WorkspaceMember[]
-  auditLogs AuditLog[]
+  owner          User              @relation("WorkspaceOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+  members        WorkspaceMember[]
+  auditLogs      AuditLog[]
+  investigations Investigation[]
+  usageRecords   UsageRecord[]
 
   @@index([ownerId])
 }
@@ -83,4 +91,308 @@ model AuditLog {
 
   @@index([workspaceId, createdAt])
   @@index([actorId])
+}
+
+// ---------------------------------------------------------------------------
+// Milestone 2: research infrastructure
+// ---------------------------------------------------------------------------
+
+enum InvestigationMode {
+  INVESTIGATE
+  COMPARE
+  VERIFY
+}
+
+enum InvestigationStatus {
+  DRAFT
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+/// Provider that produced the data. DISABLED is a system state and is never stored.
+enum ProviderMode {
+  LIVE
+  DEMO
+}
+
+enum JobStatus {
+  QUEUED
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
+enum SearchQueryStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+}
+
+enum SourceStatus {
+  DISCOVERED
+  RETRIEVED
+  FAILED
+  SKIPPED
+}
+
+enum UsageOperation {
+  SEARCH
+  SCRAPE
+}
+
+enum UsageStatus {
+  RESERVED
+  SUCCEEDED
+  FAILED
+  BLOCKED
+}
+
+model Investigation {
+  id           String              @id @default(uuid()) @db.Uuid
+  workspaceId  String              @db.Uuid
+  createdById  String              @db.Uuid
+  title        String
+  description  String?
+  /// Key from the shared category registry (configurable without a migration).
+  category     String
+  mode         InvestigationMode   @default(INVESTIGATE)
+  query        String
+  /// Optional URL supplied by the user (validated against SSRF rules).
+  subjectUrl   String?
+  /// ISO 3166-1 alpha-2 country code, or null for global research.
+  region       String?
+  /// BCP 47 language preference, e.g. "en".
+  language     String?
+  status       InvestigationStatus @default(DRAFT)
+  providerMode ProviderMode?
+  createdAt    DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime            @updatedAt @db.Timestamptz(3)
+  completedAt  DateTime?           @db.Timestamptz(3)
+
+  workspace     Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdBy     User          @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  jobs          ResearchJob[]
+  searchQueries SearchQuery[]
+  sources       Source[]
+  usageRecords  UsageRecord[]
+  findings      Finding[]
+  comparisons   Comparison[]
+  reports       Report[]
+
+  @@index([workspaceId, createdAt])
+  @@index([createdById, createdAt])
+}
+
+model ResearchJob {
+  id              String       @id @default(uuid()) @db.Uuid
+  investigationId String       @db.Uuid
+  requestedById   String       @db.Uuid
+  providerMode    ProviderMode
+  status          JobStatus    @default(QUEUED)
+  attempts        Int          @default(0)
+  maxAttempts     Int          @default(3)
+  /// 0-100
+  progress        Int          @default(0)
+  stage           String       @default("queued")
+  /// User-safe message. Never contains credentials or stack traces.
+  errorMessage    String?
+  runAfter        DateTime     @default(now()) @db.Timestamptz(3)
+  lockedAt        DateTime?    @db.Timestamptz(3)
+  lockedBy        String?
+  createdAt       DateTime     @default(now()) @db.Timestamptz(3)
+  startedAt       DateTime?    @db.Timestamptz(3)
+  completedAt     DateTime?    @db.Timestamptz(3)
+
+  investigation Investigation @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+  requestedBy   User          @relation(fields: [requestedById], references: [id], onDelete: Restrict)
+  searchQueries SearchQuery[]
+
+  @@index([status, runAfter])
+  @@index([investigationId, createdAt])
+  @@index([requestedById, createdAt])
+}
+
+model SearchQuery {
+  id                String            @id @default(uuid()) @db.Uuid
+  investigationId   String            @db.Uuid
+  jobId             String?           @db.Uuid
+  query             String
+  location          String?
+  provider          String
+  providerMode      ProviderMode
+  status            SearchQueryStatus @default(PENDING)
+  resultCount       Int               @default(0)
+  /// Normalised results, kept so later runs can reuse them without another API call.
+  results           Json?
+  providerRequestId String?
+  /// Set when results were served from an earlier identical query.
+  reusedFromId      String?           @db.Uuid
+  createdAt         DateTime          @default(now()) @db.Timestamptz(3)
+
+  investigation Investigation @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+  job           ResearchJob?  @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  sources       Source[]
+
+  @@index([investigationId])
+  @@index([provider, providerMode, query, location, createdAt])
+}
+
+model Source {
+  id               String       @id @default(uuid()) @db.Uuid
+  investigationId  String       @db.Uuid
+  searchQueryId    String?      @db.Uuid
+  title            String
+  url              String
+  normalizedUrl    String
+  domain           String
+  snippet          String?
+  searchPosition   Int?
+  status           SourceStatus @default(DISCOVERED)
+  /// Untrusted third-party content. Must be sanitised before rendering.
+  contentMarkdown  String?
+  contentHash      String?
+  contentLength    Int          @default(0)
+  contentTruncated Boolean      @default(false)
+  finalUrl         String?
+  providerMode     ProviderMode
+  /// Set when content was served from an earlier retrieval of the same URL.
+  reusedFromId     String?      @db.Uuid
+  failureReason    String?
+  providerMetadata Json?
+  /// Heuristic classification (registry, news, reviews, ...). See SourceRankingService.
+  sourceType       String       @default("other")
+  /// Ranking score at selection time (0-1). Not a measure of truth.
+  relevanceScore   Float?
+  retrievedAt      DateTime?    @db.Timestamptz(3)
+  createdAt        DateTime     @default(now()) @db.Timestamptz(3)
+
+  investigation Investigation   @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+  searchQuery   SearchQuery?    @relation(fields: [searchQueryId], references: [id], onDelete: SetNull)
+  findings      FindingSource[]
+
+  @@unique([investigationId, normalizedUrl])
+  @@index([normalizedUrl, providerMode, retrievedAt])
+}
+
+model UsageRecord {
+  id              String         @id @default(uuid()) @db.Uuid
+  userId          String?        @db.Uuid
+  workspaceId     String?        @db.Uuid
+  investigationId String?        @db.Uuid
+  provider        String
+  operation       UsageOperation
+  units           Int            @default(1)
+  status          UsageStatus
+  httpStatus      Int?
+  detail          String?
+  createdAt       DateTime       @default(now()) @db.Timestamptz(3)
+
+  user          User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  workspace     Workspace?     @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  investigation Investigation? @relation(fields: [investigationId], references: [id], onDelete: SetNull)
+
+  @@index([provider, createdAt])
+  @@index([userId, createdAt])
+  @@index([workspaceId, createdAt])
+}
+
+/// Persistent runtime state of an external provider (automatic disablement survives restarts).
+model ProviderState {
+  provider       String    @id
+  autoDisabled   Boolean   @default(false)
+  disabledReason String?
+  disabledAt     DateTime? @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @db.Timestamptz(3)
+}
+
+// ---------------------------------------------------------------------------
+// Milestone 3: evidence engine
+// ---------------------------------------------------------------------------
+
+enum FindingStatus {
+  SUPPORTED
+  CONTRADICTED
+  PARTIALLY_SUPPORTED
+  INSUFFICIENT_EVIDENCE
+  CONFLICTING_EVIDENCE
+}
+
+enum EvidenceRelationship {
+  SUPPORTS
+  CONTRADICTS
+  MENTIONS
+}
+
+model Finding {
+  id              String        @id @default(uuid()) @db.Uuid
+  investigationId String        @db.Uuid
+  /// Extraction field key, e.g. "foundedYear", or "warning:gift-card".
+  fieldKey        String
+  /// fact | claim | warning | gap
+  kind            String
+  claim           String
+  explanation     String
+  status          FindingStatus
+  /// Internal evidence-quality assessment (0-1). Not a statistical probability.
+  confidence      Float
+  /// Category of the investigation when the finding was produced.
+  category        String
+  /// Normalised value(s) the finding is about.
+  value           Json?
+  extractedAt     DateTime      @default(now()) @db.Timestamptz(3)
+  createdAt       DateTime      @default(now()) @db.Timestamptz(3)
+
+  investigation Investigation   @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+  sources       FindingSource[]
+
+  @@index([investigationId, status])
+}
+
+model FindingSource {
+  id              String               @id @default(uuid()) @db.Uuid
+  findingId       String               @db.Uuid
+  sourceId        String               @db.Uuid
+  relationship    EvidenceRelationship
+  /// Sentence the evidence was extracted from (untrusted text).
+  evidenceExcerpt String
+  value           Json?
+
+  finding Finding @relation(fields: [findingId], references: [id], onDelete: Cascade)
+  source  Source  @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@index([findingId])
+  @@index([sourceId])
+}
+
+model Comparison {
+  id              String   @id @default(uuid()) @db.Uuid
+  investigationId String   @db.Uuid
+  createdById     String   @db.Uuid
+  title           String
+  /// [{ investigationId, label }]
+  options         Json
+  /// [fieldKey]
+  criteria        Json
+  result          Json
+  createdAt       DateTime @default(now()) @db.Timestamptz(3)
+
+  investigation Investigation @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+
+  @@index([investigationId, createdAt])
+}
+
+/// Immutable report snapshots. Each analysis produces a new version.
+model Report {
+  id              String   @id @default(uuid()) @db.Uuid
+  investigationId String   @db.Uuid
+  version         Int
+  content         Json
+  markdown        String
+  createdAt       DateTime @default(now()) @db.Timestamptz(3)
+
+  investigation Investigation @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+
+  @@unique([investigationId, version])
 }

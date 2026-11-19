@@ -1,0 +1,196 @@
+import type { ReportContent } from '@duewise/shared';
+
+/**
+ * Output of the Duewise evidence engine for the bundled "Northwind Analytics" demo dataset
+ * (a fictional company on reserved .example domains). Shown publicly as a sample; it is not
+ * research about a real organisation.
+ */
+export const EXAMPLE_REPORT: ReportContent = {
+  title: 'Should I join Northwind Analytics?',
+  question: 'Northwind Analytics company reviews',
+  category: 'Company',
+  mode: 'INVESTIGATE',
+  providerMode: 'DEMO',
+  region: 'NG',
+  generatedAt: '2026-11-18T10:00:00.000Z',
+  summary: {
+    headline:
+      'Findings: 2 supported by independent sources, 4 partially supported, 1 with conflicting or contradicting evidence, 1 warning sign. Based on 4 retrieved sources from 4 independent domains.',
+    findingsByStatus: {
+      SUPPORTED: 2,
+      CONTRADICTED: 0,
+      PARTIALLY_SUPPORTED: 4,
+      INSUFFICIENT_EVIDENCE: 0,
+      CONFLICTING_EVIDENCE: 1,
+    },
+    sourcesRetrieved: 4,
+    independentDomains: 4,
+  },
+  claimAssessment: null,
+  keyFindings: [
+    {
+      findingId: 'example-1',
+      label: 'Registration number',
+      kind: 'fact',
+      claim: 'Registration number: RC-1849203',
+      status: 'SUPPORTED',
+      confidence: 0.71,
+      explanation:
+        "2 independent sources agree: northwind-analytics.example (website using the subject's name), registry.ng-business.example (business registry).",
+      supports: [1, 2],
+      contradicts: [],
+      mentions: [],
+    },
+    {
+      findingId: 'example-2',
+      label: 'Stated address',
+      kind: 'fact',
+      claim: 'Stated address: 12 Admiralty Way, Lekki Phase 1, Lagos',
+      status: 'SUPPORTED',
+      confidence: 0.71,
+      explanation:
+        "2 independent sources agree: northwind-analytics.example (website using the subject's name), registry.ng-business.example (business registry).",
+      supports: [1, 2],
+      contradicts: [],
+      mentions: [],
+    },
+    {
+      findingId: 'example-3',
+      label: 'Registration status',
+      kind: 'fact',
+      claim: 'Registration status: active',
+      status: 'PARTIALLY_SUPPORTED',
+      confidence: 0.54,
+      explanation:
+        'Stated by one source: registry.ng-business.example (business registry). It has not been confirmed by an independent source.',
+      supports: [2],
+      contradicts: [],
+      mentions: [],
+    },
+    {
+      findingId: 'example-4',
+      label: 'Funding raised',
+      kind: 'fact',
+      claim: 'Funding raised: USD 1,200,000',
+      status: 'PARTIALLY_SUPPORTED',
+      confidence: 0.42,
+      explanation:
+        'Stated by one source: techdesk-africa.example (news or editorial). It has not been confirmed by an independent source.',
+      supports: [4],
+      contradicts: [],
+      mentions: [],
+    },
+    {
+      findingId: 'example-5',
+      label: 'Rating (out of 5)',
+      kind: 'fact',
+      claim: 'Rating (out of 5): 3.4/5',
+      status: 'PARTIALLY_SUPPORTED',
+      confidence: 0.36,
+      explanation:
+        'Stated by one source: workvoices.example (reviews). It has not been confirmed by an independent source. Note: Ratings from different platforms use different audiences and methods.',
+      supports: [3],
+      contradicts: [],
+      mentions: [],
+    },
+  ],
+  conflicts: [
+    {
+      findingId: 'example-6',
+      label: 'Founding year',
+      kind: 'fact',
+      claim: 'Founding year: sources disagree (2015 vs 2017 vs 2016)',
+      status: 'CONFLICTING_EVIDENCE',
+      confidence: 0.25,
+      explanation:
+        'Sources disagree: 2015 (northwind-analytics.example); 2017 (registry.ng-business.example); 2016 (techdesk-africa.example). Note: Founding, launch and legal incorporation dates can legitimately differ.',
+      supports: [],
+      contradicts: [],
+      mentions: [1, 2, 4],
+    },
+  ],
+  warnings: [
+    {
+      findingId: 'example-7',
+      label: 'Warning sign',
+      kind: 'warning',
+      claim: 'Reports of late or unpaid salaries',
+      status: 'PARTIALLY_SUPPORTED',
+      confidence: 0.36,
+      explanation:
+        'Found on workvoices.example. Warning signs are patterns often associated with scams or problems; they are not proof on their own. Read the quoted text in context.',
+      supports: [3],
+      contradicts: [],
+      mentions: [],
+    },
+  ],
+  gaps: [],
+  sources: [
+    {
+      ref: 1,
+      sourceId: 's1',
+      title: 'About Northwind Analytics | Data for growing businesses',
+      url: 'https://northwind-analytics.example/about',
+      domain: 'northwind-analytics.example',
+      sourceType: 'subject_domain',
+      status: 'RETRIEVED',
+      retrievedAt: '2026-11-18T10:00:00.000Z',
+    },
+    {
+      ref: 2,
+      sourceId: 's2',
+      title: 'NORTHWIND ANALYTICS LIMITED - Company record',
+      url: 'https://registry.ng-business.example/companies/RC-1849203',
+      domain: 'registry.ng-business.example',
+      sourceType: 'registry',
+      status: 'RETRIEVED',
+      retrievedAt: '2026-11-18T10:00:00.000Z',
+    },
+    {
+      ref: 3,
+      sourceId: 's3',
+      title: 'Northwind Analytics Employee Reviews | WorkVoices',
+      url: 'https://workvoices.example/companies/northwind-analytics/reviews',
+      domain: 'workvoices.example',
+      sourceType: 'reviews',
+      status: 'RETRIEVED',
+      retrievedAt: '2026-11-18T10:00:00.000Z',
+    },
+    {
+      ref: 4,
+      sourceId: 's4',
+      title: 'Lagos data startup Northwind Analytics raises $1.2M seed round',
+      url: 'https://techdesk-africa.example/news/northwind-analytics-seed-round?utm_source=search',
+      domain: 'techdesk-africa.example',
+      sourceType: 'news',
+      status: 'RETRIEVED',
+      retrievedAt: '2026-11-18T10:00:00.000Z',
+    },
+    {
+      ref: 5,
+      sourceId: 's5',
+      title: 'Careers at Northwind Analytics',
+      url: 'https://www.northwind-analytics.example/careers/',
+      domain: 'northwind-analytics.example',
+      sourceType: 'subject_domain',
+      status: 'FAILED',
+      retrievedAt: null,
+    },
+  ],
+  limitations: [
+    'This report uses demo data, not live web research. Fictional sample data for demonstrating Duewise. Northwind Analytics Ltd and every website in this dataset are invented; all domains use the reserved .example TLD.',
+    '1 selected source was not used because it could not be retrieved or redirected to a disallowed address.',
+    'Pattern-based extraction can miss information phrased in unexpected ways and can misread context. Check the quoted excerpts behind each finding.',
+    'Not finding information is not evidence that it is false or does not exist.',
+    'Sources reflect the pages as retrieved on 2026-11-18; they may have changed since.',
+  ],
+  methodology: [
+    'Searches run: "Northwind Analytics company reviews", "Northwind Analytics company registration", "Northwind Analytics reviews".',
+    'Search results were ranked by relevance to the subject, a heuristic source type and search position, preferring a mix of domains. Search snippets were not used as evidence.',
+    'Facts were extracted from retrieved page text with deterministic, category-specific pattern rules. No AI model was used.',
+    'Supported: the same value was found on at least two independent domains (not only on websites using the subject’s name). Partially supported: one domain, or only self-published. Conflicting: sources state different values. Contradicted: sources state a value different from the claim being checked. Insufficient evidence: no retrieved source stated it.',
+    'Confidence (0–1) is an internal evidence-quality score based on source type and the number of independent domains. It is not a probability that a statement is true.',
+  ],
+  disclaimer:
+    'Duewise organises publicly available evidence to support your own judgement. It does not provide legal, financial, employment or investment advice, and a well-presented report is not a verified truth.',
+};
